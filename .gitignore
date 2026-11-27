@@ -1,0 +1,9 @@
+# Kişiye özel / çalışma sırasında oluşan dosyalar (repoya girmez)
+ayarlar.json
+ayarlar.json.*
+*.yedek
+loglar/
+*.log
+*.pst
+*.ost
+*.zip
