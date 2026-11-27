@@ -1,7 +1,7 @@
 ﻿# ============================================================
-#  Outlook Otomatik Yedekleme - görev kurulumu (yönetici gerekmez)
+#  Outlook Auto Archiver - görev kurulumu (yönetici gerekmez)
 # ============================================================
-#  1) Görev Zamanlayıcı'ya "Outlook Otomatik Yedekleme" görevini
+#  1) Görev Zamanlayıcı'ya "Outlook Auto Archiver" görevini
 #     kurar: ayarlar.json'daki gün ve saatte (varsayılan Cuma 17:00; AYARLAR.bat
 #     kaydedince bunu yeniden çalıştırır), oturum açık kullanıcı olarak (Outlook profiline
 #     erişebilmesi için), pencere göstermeden. Ayarda UykudanUyandir açıksa
@@ -35,7 +35,7 @@ if ($Kaldir) {
         Unregister-ScheduledTask -TaskName $gorevAdi -Confirm:$false
         Write-Host "Görev silindi: $gorevAdi"
     } else { Write-Host "Görev zaten yok: $gorevAdi" }
-    $kisayol = Join-Path ([Environment]::GetFolderPath('Programs')) 'Outlook Otomatik Yedekleme'
+    $kisayol = Join-Path ([Environment]::GetFolderPath('Programs')) 'Outlook Auto Archiver'
     if (Test-Path -LiteralPath $kisayol) { Remove-Item -LiteralPath $kisayol -Recurse -Force; Write-Host 'Başlat menüsü kısayolları silindi.' }
     Write-Host ''
     Write-Host 'Otomatik arşivleme durduruldu. Arşiv dosyalarınıza (.pst) dokunulmadı; Outlook''ta görünmeye devam eder.'
@@ -121,19 +121,19 @@ Klasoru-Sadelestir $PSScriptRoot
 Write-Host 'Klasör sadeleştirildi: görünenler KUR.bat, AYARLAR.bat, SIMDI_YEDEKLE.bat, KALDIR.bat ve README.md (diğer dosyalar gizli, çalışmaya etkisi yok).'
 
 # ---- 4) Başlat menüsü kısayolları ---------------------------------------------
-# Kullanıcı klasörü aramadan Başlat menüsünden "Outlook Otomatik Yedekleme" yazarak ulaşsın
+# Kullanıcı klasörü aramadan Başlat menüsünden "Outlook Auto Archiver" yazarak ulaşsın
 try {
-    $kisayol = Join-Path ([Environment]::GetFolderPath('Programs')) 'Outlook Otomatik Yedekleme'
+    $kisayol = Join-Path ([Environment]::GetFolderPath('Programs')) 'Outlook Auto Archiver'
     New-Item -ItemType Directory -Force -Path $kisayol | Out-Null
     $kabuk = New-Object -ComObject WScript.Shell
     foreach ($k in @(@('Ayarlar', 'AYARLAR.bat'), @('Şimdi Yedekle', 'SIMDI_YEDEKLE.bat'), @('Kaldır', 'KALDIR.bat'))) {
-        $lnk = $kabuk.CreateShortcut((Join-Path $kisayol "Outlook Yedekleme - $($k[0]).lnk"))
+        $lnk = $kabuk.CreateShortcut((Join-Path $kisayol "Outlook Auto Archiver - $($k[0]).lnk"))
         $lnk.TargetPath = Join-Path $PSScriptRoot $k[1]
         $lnk.WorkingDirectory = $PSScriptRoot
         $lnk.IconLocation = "$env:WINDIR\System32\shell32.dll,$(@{ 'Ayarlar' = 314; 'Şimdi Yedekle' = 238; 'Kaldır' = 131 }[$k[0]])"
         $lnk.Save()
     }
-    $lnk = $kabuk.CreateShortcut((Join-Path $kisayol 'Outlook Yedekleme - Klasörü Aç.lnk'))
+    $lnk = $kabuk.CreateShortcut((Join-Path $kisayol 'Outlook Auto Archiver - Klasörü Aç.lnk'))
     $lnk.TargetPath = $PSScriptRoot; $lnk.Save()
-    Write-Host "Başlat menüsüne kısayollar eklendi: Outlook Yedekleme - Ayarlar / Şimdi Yedekle / Kaldır"
+    Write-Host "Başlat menüsüne kısayollar eklendi: Outlook Auto Archiver - Ayarlar / Şimdi Yedekle / Kaldır"
 } catch { Write-Host "Başlat menüsü kısayolları eklenemedi (önemli değil): $($_.Exception.Message)" -ForegroundColor Yellow }

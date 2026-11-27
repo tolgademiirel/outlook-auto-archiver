@@ -1,5 +1,5 @@
 ﻿# ============================================================
-#  Outlook Otomatik Yedekleme - ayar penceresi (AYARLAR.bat açar)
+#  Outlook Auto Archiver - ayar penceresi (AYARLAR.bat açar)
 # ============================================================
 #  ayarlar.json'u gösterir/değiştirir. "Kaydet ve Uygula" dosyayı yazar ve
 #  gorev_kur.ps1 ile Görev Zamanlayıcı'yı yeni gün/saate göre günceller.
@@ -13,7 +13,7 @@ Add-Type -AssemblyName System.Windows.Forms, System.Drawing
 [System.Windows.Forms.Application]::EnableVisualStyles()
 
 function Mesaj([string]$m, [string]$tur = 'Information') {
-    [void][System.Windows.Forms.MessageBox]::Show($m, 'Outlook Otomatik Yedekleme', 'OK', $tur)
+    [void][System.Windows.Forms.MessageBox]::Show($m, 'Outlook Auto Archiver', 'OK', $tur)
 }
 # PowerShell penceresi gizli olduğu için beklenmeyen bir hata görünmezdi (pencere hiç açılmazdı)
 trap { Mesaj "Ayar penceresi açılamadı: $($_.Exception.Message)" 'Error'; exit 1 }
@@ -26,7 +26,7 @@ catch {
 
 $yazi = New-Object System.Drawing.Font('Segoe UI', 10)
 $form = New-Object System.Windows.Forms.Form
-$form.Text = 'Outlook Otomatik Yedekleme - Ayarlar'
+$form.Text = 'Outlook Auto Archiver - Ayarlar'
 $form.Font = $yazi
 $form.FormBorderStyle = 'FixedDialog'; $form.MaximizeBox = $false; $form.MinimizeBox = $false
 $form.StartPosition = 'CenterScreen'

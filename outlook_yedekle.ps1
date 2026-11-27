@@ -1,5 +1,5 @@
 ﻿# ============================================================
-#  Outlook Otomatik Yedekleme (arşivleme)
+#  Outlook Auto Archiver (arşivleme)
 # ============================================================
 #  Görev Zamanlayıcı, ayarlar.json'daki gün ve saatte çalıştırır (varsayılan
 #  Cuma 17:00). Ayarlar AYARLAR.bat ile değiştirilir (bkz. ayarlar.ps1).
@@ -49,7 +49,7 @@ param(
 
 $ErrorActionPreference = 'Stop'
 . (Join-Path $PSScriptRoot 'ayarlar.ps1')
-$OTOMASYON  = 'Outlook Otomatik Yedekleme'
+$OTOMASYON  = 'Outlook Auto Archiver'
 $logKlasoru = Join-Path $PSScriptRoot 'loglar'
 New-Item -ItemType Directory -Force -Path $logKlasoru | Out-Null
 $logDosyasi = Join-Path $logKlasoru 'calisma.log'
@@ -312,7 +312,7 @@ function Outlook-Koptu($hata) {
 # ================================================================================
 # Aynı anda tek çalışma: zamanlanmış görev ile SIMDI_YEDEKLE.bat çakışırsa ikincisi
 # hiçbir şey yapmadan çıkar (kilit süreç bitince kendiliğinden bırakılır).
-$kilit = New-Object System.Threading.Mutex($false, 'Local\OutlookOtomatikYedekleme')
+$kilit = New-Object System.Threading.Mutex($false, 'Local\OutlookAutoArchiver')
 $kilitAlindi = $false
 try { $kilitAlindi = $kilit.WaitOne(0) } catch [System.Threading.AbandonedMutexException] { $kilitAlindi = $true }
 if (-not $kilitAlindi) {
@@ -330,8 +330,8 @@ try {
     # Uykudan uyandırıldıysa Windows birkaç dk sonra yeniden uyutabilir; çalışma süresince
     # uyumasın (ES_CONTINUOUS | ES_SYSTEM_REQUIRED). Süreç bitince istek kendiliğinden kalkar.
     try {
-        Add-Type -Namespace OtomatikYedekleme -Name Guc -MemberDefinition '[DllImport("kernel32.dll")] public static extern uint SetThreadExecutionState(uint esFlags);'
-        [void][OtomatikYedekleme.Guc]::SetThreadExecutionState([uint32]'0x80000001')
+        Add-Type -Namespace OutlookAutoArchiver -Name Guc -MemberDefinition '[DllImport("kernel32.dll")] public static extern uint SetThreadExecutionState(uint esFlags);'
+        [void][OutlookAutoArchiver.Guc]::SetThreadExecutionState([uint32]'0x80000001')
     } catch { Yaz "Uyku engellenemedi (önemli değil): $($_.Exception.Message)" 'UYARI' }
 
     # ---- 0) Ayarlar (ayarlar.json; komut satırı parametreleri testler için üstün gelir) ----

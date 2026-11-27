@@ -1,5 +1,5 @@
 @echo off
-REM Outlook Otomatik Yedekleme - YENI KULLANICI KURULUMU (yonetici gerekmez)
+REM Outlook Auto Archiver - YENI KULLANICI KURULUMU (yonetici gerekmez)
 REM Zip'i once "Tumunu ayikla" ile kalici bir klasore cikarin (zip icinden
 REM calistirmayin) ve KURULACAK KULLANICININ KENDI OTURUMUNDA cift tiklayin:
 REM   1) on_kontrol.ps1: gereksinimleri kontrol eder (klasik Outlook, posta
@@ -11,7 +11,7 @@ REM   3) ayar penceresini acar (gun/saat/ay vb. kisisellestirilir)
 chcp 65001 >nul
 cd /d "%~dp0"
 echo ============================================================
-echo   Outlook Otomatik Yedekleme - Kurulum
+echo   Outlook Auto Archiver - Kurulum
 echo ============================================================
 powershell -NoProfile -ExecutionPolicy Bypass -File "%~dp0on_kontrol.ps1"
 if errorlevel 1 (
@@ -31,7 +31,7 @@ if errorlevel 1 (
 echo.
 echo Kurulum tamam. Ayar penceresi aciliyor; kisisellestirip "Kaydet ve Uygula"ya basin.
 echo Beklemeden hemen yedeklemek icin: SIMDI_YEDEKLE.bat
-echo (Baslat menusunde "Outlook Yedekleme" yazarak da ulasabilirsiniz.)
+echo (Baslat menusunde "Outlook Auto Archiver" yazarak da ulasabilirsiniz.)
 call "%~dp0AYARLAR.bat"
 echo.
 pause

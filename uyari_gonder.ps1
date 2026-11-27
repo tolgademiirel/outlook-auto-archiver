@@ -15,7 +15,7 @@
 #    6) Son log satırları    : küçük, gri, en altta
 #
 #  Kullanım:
-#    ... -File uyari_gonder.ps1 -Otomasyon "Outlook Otomatik Yedekleme" -Kod 1 -Log "loglar\calisma.log"
+#    ... -File uyari_gonder.ps1 -Otomasyon "Outlook Auto Archiver" -Kod 1 -Log "loglar\calisma.log"
 #    ... -Otomasyon "X" -Test                      (deneme e-postası)
 #    ... -Otomasyon "X" -Sorun "Satır 1|Satır 2"   (sorunu kendisi bildiren otomasyonlar)
 #    ... -Adimlar "Müşteri Kartları=ok|Satıcı Kartları=hata"
@@ -188,7 +188,7 @@ try {
   </td></tr>
   $logHtml
 </table>
-<div style='font-family:Segoe UI,Arial;font-size:11px;color:#9AA0A6;padding-top:8px'>Bu e-posta Outlook Otomatik Yedekleme uyarı sistemi tarafından otomatik gönderildi.</div>
+<div style='font-family:Segoe UI,Arial;font-size:11px;color:#9AA0A6;padding-top:8px'>Bu e-posta Outlook Auto Archiver uyarı sistemi tarafından otomatik gönderildi.</div>
 </td></tr></table>
 </body></html>
 "@

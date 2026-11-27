@@ -16,7 +16,7 @@ $betik = Join-Path $PSScriptRoot 'outlook_yedekle.ps1'
 
 Write-Host ''
 Write-Host '============================================================' -ForegroundColor Cyan
-Write-Host '  Outlook Otomatik Yedekleme - HEMEN YEDEKLE' -ForegroundColor Cyan
+Write-Host '  Outlook Auto Archiver - HEMEN YEDEKLE' -ForegroundColor Cyan
 Write-Host '============================================================' -ForegroundColor Cyan
 
 try { $a = Ayarlari-Oku }

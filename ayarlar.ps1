@@ -104,7 +104,7 @@ function Pst-Sinirini-Yukselt {
     }
     return ,$degisen
 }
-$GOREV_ADI    = 'Outlook Otomatik Yedekleme'
+$GOREV_ADI    = 'Outlook Auto Archiver'
 $GUNLER = [ordered]@{
     'Pazartesi' = 'Monday'; 'Salı' = 'Tuesday'; 'Çarşamba' = 'Wednesday'; 'Perşembe' = 'Thursday'
     'Cuma' = 'Friday'; 'Cumartesi' = 'Saturday'; 'Pazar' = 'Sunday'

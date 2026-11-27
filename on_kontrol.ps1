@@ -92,9 +92,9 @@ if ($com -and $profil.Count) {
     # %TEMP% KULLANILMAZ: noktalı kullanıcı adlarında (ad.soyad) Windows %TEMP%'i 8.3 kısa yol
     # (C:\Users\AD~1.SOY\...) olarak verir; kısa adlar kapalı diskte bu yol yoktur ve betik dururdu.
     # Otomasyonun kendi loglar klasörü kullanılır.
-    $cikti = Join-Path $logKlasoru ("oyp_kontrol_" + [guid]::NewGuid().ToString('N') + '.txt')
-    $env:OYP_CIKTI = $cikti      # yol komut metnine gömülmez (kullanıcı adında ' olsa da bozulmaz)
-    $komut = "`$ErrorActionPreference='Stop'; try { `$ns=(New-Object -ComObject Outlook.Application).GetNamespace('MAPI'); `$d=`$ns.DefaultStore; [IO.File]::WriteAllText(`$env:OYP_CIKTI, 'OK|' + `$d.DisplayName + '|' + `$d.ExchangeStoreType, [Text.Encoding]::UTF8) } catch { [IO.File]::WriteAllText(`$env:OYP_CIKTI, 'HATA|' + `$_.Exception.Message, [Text.Encoding]::UTF8) }"
+    $cikti = Join-Path $logKlasoru ("oaa_kontrol_" + [guid]::NewGuid().ToString('N') + '.txt')
+    $env:OAA_CIKTI = $cikti      # yol komut metnine gömülmez (kullanıcı adında ' olsa da bozulmaz)
+    $komut = "`$ErrorActionPreference='Stop'; try { `$ns=(New-Object -ComObject Outlook.Application).GetNamespace('MAPI'); `$d=`$ns.DefaultStore; [IO.File]::WriteAllText(`$env:OAA_CIKTI, 'OK|' + `$d.DisplayName + '|' + `$d.ExchangeStoreType, [Text.Encoding]::UTF8) } catch { [IO.File]::WriteAllText(`$env:OAA_CIKTI, 'HATA|' + `$_.Exception.Message, [Text.Encoding]::UTF8) }"
     $p = Start-Process powershell.exe -PassThru -NoNewWindow -ArgumentList @('-NoProfile', '-NonInteractive', '-Command', $komut)
     if (-not $p.WaitForExit(90000)) {
         try { $p.Kill() } catch {}

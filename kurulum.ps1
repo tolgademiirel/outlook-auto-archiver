@@ -1,39 +1,39 @@
 # ============================================================
-#  Outlook Otomatik Yedekleme - tek komutla kurulum / guncelleme
+#  Outlook Auto Archiver - tek komutla kurulum / guncelleme
 # ============================================================
 #  PowerShell penceresine yapistirin (yonetici GEREKMEZ):
 #
-#    irm https://raw.githubusercontent.com/tolgademiirel/outlook-otomatik-yedekleme/main/kurulum.ps1 | iex
+#    irm https://raw.githubusercontent.com/tolgademiirel/outlook-auto-archiver/main/kurulum.ps1 | iex
 #
 #  Ne yapar?
 #    1) GitHub'dan son surumu indirir.
-#    2) %LOCALAPPDATA%\Outlook Otomatik Yedekleme klasorune kopyalar.
+#    2) %LOCALAPPDATA%\Outlook Auto Archiver klasorune kopyalar.
 #       (Guncellemede ayarlar.json ve loglar korunur; yalnizca program dosyalari yenilenir.)
 #    3) KUR.bat'i calistirir: on kontrol, zamanlanmis gorev, Baslat menusu
 #       kisayollari ve ayar penceresi.
 #
-#  Farkli klasore kurmak icin once:  $env:OYP_HEDEF = 'C:\OutlookYedekleme'
+#  Farkli klasore kurmak icin once:  $env:OAA_HEDEF = 'C:\OutlookAutoArchiver'
 #
 #  Not: Bu dosya bilerek yalnizca ASCII karakter icerir ("irm | iex" ile
 #  indirilirken kodlama sorunu olmasin diye).
 # ============================================================
 & {
     $ErrorActionPreference = 'Stop'
-    $repo  = 'tolgademiirel/outlook-otomatik-yedekleme'
+    $repo  = 'tolgademiirel/outlook-auto-archiver'
     $dal   = 'main'
-    $hedef = if ($env:OYP_HEDEF) { $env:OYP_HEDEF } else { Join-Path $env:LOCALAPPDATA 'Outlook Otomatik Yedekleme' }
+    $hedef = if ($env:OAA_HEDEF) { $env:OAA_HEDEF } else { Join-Path $env:LOCALAPPDATA 'Outlook Auto Archiver' }
     try { [Net.ServicePointManager]::SecurityProtocol = [Net.ServicePointManager]::SecurityProtocol -bor [Net.SecurityProtocolType]::Tls12 } catch {}
 
     Write-Host ''
     Write-Host '============================================================' -ForegroundColor Cyan
-    Write-Host '  Outlook Otomatik Yedekleme - Kurulum' -ForegroundColor Cyan
+    Write-Host '  Outlook Auto Archiver - Kurulum' -ForegroundColor Cyan
     Write-Host '============================================================' -ForegroundColor Cyan
     Write-Host "Kaynak : https://github.com/$repo"
     Write-Host "Hedef  : $hedef"
     Write-Host ''
 
     # %TEMP% kullanilmaz: noktali kullanici adlarinda 8.3 kisa yol olarak gelip bulunamayabilir
-    $gecici = Join-Path $env:LOCALAPPDATA ('oyp_kurulum_' + [guid]::NewGuid().ToString('N'))
+    $gecici = Join-Path $env:LOCALAPPDATA ('oaa_kurulum_' + [guid]::NewGuid().ToString('N'))
     New-Item -ItemType Directory -Force -Path $gecici | Out-Null
     try {
         $zip = Join-Path $gecici 'paket.zip'

@@ -1,4 +1,6 @@
-# 📦 Outlook Otomatik Yedekleme
+# 📦 Outlook Auto Archiver
+
+*Outlook için otomatik e-posta arşivleyici · Automatic email archiver for classic Outlook on Windows*
 
 **Posta kutunuz dolmasın, eski maillerinizi hiç uğraşmadan arşivleyin.**
 
@@ -36,7 +38,7 @@ Posta kutusu kotası dolunca Outlook mail almayı/göndermeyi durdurur. Outlook'
 (AutoArchive) çoğu zaman kapalıdır, kurumsal ilkelerle engellenmiş olabilir veya her bilgisayarda tek tek ayarlanması
 gerekir; elle arşivlemek ise hem unutuluyor hem de uzun süre Outlook'u meşgul ediyor.
 
-**Outlook Otomatik Yedekleme**, seçtiğiniz gün ve saatte (varsayılan **her Cuma 17:00**) posta kutunuzdaki eski
+**Outlook Auto Archiver**, seçtiğiniz gün ve saatte (varsayılan **her Cuma 17:00**) posta kutunuzdaki eski
 mailleri **klasör yapısını koruyarak** bilgisayarınızdaki bir arşiv dosyasına (`archive.pst`) taşır.
 Arşiv Outlook'un sol panelinde `archive` adıyla görünür; mailleriniz aranabilir ve açılabilir kalır.
 
@@ -74,20 +76,20 @@ Kurulum sırasında bu gereksinimlerin hepsi otomatik kontrol edilir; eksik vars
 2. Aşağıdaki satırı yapıştırıp **Enter**'a basın:
 
 ```powershell
-irm https://raw.githubusercontent.com/tolgademiirel/outlook-otomatik-yedekleme/main/kurulum.ps1 | iex
+irm https://raw.githubusercontent.com/tolgademiirel/outlook-auto-archiver/main/kurulum.ps1 | iex
 ```
 
 3. Ön kontrol sonuçlarını okuyun. Açılan ayar penceresinde isterseniz gün/saati değiştirip **Kaydet ve Uygula**'ya basın.
 
-Hepsi bu kadar. Otomasyon `%LOCALAPPDATA%\Outlook Otomatik Yedekleme` klasörüne kurulur ve
-**Başlat menüsüne** *Outlook Yedekleme - Ayarlar / Şimdi Yedekle / Kaldır* kısayolları eklenir.
+Hepsi bu kadar. Otomasyon `%LOCALAPPDATA%\Outlook Auto Archiver` klasörüne kurulur ve
+**Başlat menüsüne** *Outlook Auto Archiver - Ayarlar / Şimdi Yedekle / Kaldır* kısayolları eklenir.
 
 > 💡 Aynı komutu tekrar çalıştırmak otomasyonu **günceller**; ayarlarınız ve loglarınız korunur.
 
 ### Yöntem 2 — ZIP indirerek
 
 1. Bu sayfanın üstündeki yeşil **Code** düğmesine, ardından **Download ZIP**'e tıklayın.
-2. ZIP'e sağ tıklayıp **Tümünü ayıkla** deyin ve kalıcı, yerel bir klasör seçin (örn. `C:\OutlookYedekleme`).
+2. ZIP'e sağ tıklayıp **Tümünü ayıkla** deyin ve kalıcı, yerel bir klasör seçin (örn. `C:\OutlookAutoArchiver`).
    > OneDrive, ağ klasörü veya *İndirilenler* içindeki geçici bir klasör kullanmayın; ZIP'in içinden çalıştırmayın.
 3. Klasördeki **`KUR.bat`**'a **kendi oturumunuzda** çift tıklayın (yönetici gerekmez).
 
@@ -113,7 +115,7 @@ ihtiyacınız olan dosyalar görünür (diğerleri gizlenir, çalışmaya etkisi
 | `KALDIR.bat` | Otomatik arşivlemeyi kaldırmak için |
 | `KUR.bat` | Yalnızca ilk kurulumda (veya klasörü taşıdıktan sonra) |
 
-Aynı dosyalara **Başlat** menüsüne `Outlook Yedekleme` yazarak da ulaşabilirsiniz.
+Aynı dosyalara **Başlat** menüsüne `Outlook Auto Archiver` yazarak da ulaşabilirsiniz.
 
 ## Ayarlar
 
@@ -263,7 +265,7 @@ BT ekibinize danışın.
 
 ## Kaldırma
 
-`KALDIR.bat`'a çift tıklayın (veya Başlat menüsünden *Outlook Yedekleme - Kaldır*). Zamanlanmış görev ve
+`KALDIR.bat`'a çift tıklayın (veya Başlat menüsünden *Outlook Auto Archiver - Kaldır*). Zamanlanmış görev ve
 Başlat menüsü kısayolları silinir. **Arşiv dosyalarınıza (.pst) ve maillerinize dokunulmaz.**
 Ardından kurulum klasörünü silebilirsiniz.
 
@@ -296,7 +298,7 @@ Ardından kurulum klasörünü silebilirsiniz.
   ```
 - Uyarı e-postası önizlemesi (göndermez):
   ```powershell
-  powershell -NoProfile -File .\uyari_gonder.ps1 -Otomasyon "Outlook Otomatik Yedekleme" -Test -Onizleme "$PWD\onizleme.html"
+  powershell -NoProfile -File .\uyari_gonder.ps1 -Otomasyon "Outlook Auto Archiver" -Test -Onizleme "$PWD\onizleme.html"
   ```
 - Test parametreleri: `-SaklanacakAy`, `-LimitGB`, `-Hesap`, `-Hedef`, `-DosyaAdi`, `-UyariGonderme`, `-AsgariBosMB`, `-TestKopma`.
 </details>
